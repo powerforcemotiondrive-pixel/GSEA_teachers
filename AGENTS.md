@@ -116,6 +116,12 @@ This repository houses the official **ENAC GSEA English Teachers Hub & Grading P
 - **`backup all` Trigger**: Whenever the user sends `backup all`, the assistant immediately runs `npm run backup:all` (or `node scripts/backup.js all`) to bundle dated archives across all seven active hubs (`GSEA_semester_1`, `GSEA_semester_2`, `GSEA_semester_3`, `GSEA_teachers`, `GSEA_Global`, `GSEA_aero_lexis`, and `GSEA_studio`) and confirms their file paths and sizes.
 - **Archive Convention**: Archives are named `GSEA_<Project>_backup_YYYY-MM-DD_HHhMM.zip`, containing the full project source and compiled assets while omitting `node_modules`, `.git`, `dist`, and binary disk images/archives.
 
+### M2. Sandbox Safe-Testing Protocol (`sandbox` Trigger)
+- **`sandbox <idea>` Trigger**: Exploratory visual, colour, layout, and cross-hub navigation experiments must NEVER modify live hub production files, `index.html`, or SCORM/ISO/DMG packages.
+  - Visual, theme, and cross-hub navigation experiments are implemented strictly in `GSEA_Global/moodle-preview.html` (excluded from `imsmanifest.xml`) and pushed only to `GSEA_global` for safe live review at `https://powerforcemotiondrive-pixel.github.io/GSEA_global/moodle-preview.html`.
+  - Deep single-hub content or logic experiments are staged on a standalone preview file or local Git branch, leaving `main` untouched.
+- **Promotion Gate**: Only after explicit user review and approval (`PX` / *"apply to live"*) are approved changes ported into the real hub source files, rebuilt (`npm run package`), and pushed.
+
 ### N. Teacher PIN Authentication & Local Security Invariant
 - **Strict Credential Protection**: Real teacher PINs, passcodes, and master administrator bypass keys must live exclusively in the local file `teachers.private.json`, which is permanently listed in `.gitignore` and must never be committed to Git.
 - **Sanitized Placeholder Template**: A placeholder template `teachers.private.example.json` is tracked by Git for developer onboarding.
