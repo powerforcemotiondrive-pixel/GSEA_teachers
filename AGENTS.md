@@ -107,11 +107,14 @@ This repository houses the official **ENAC GSEA English Teachers Hub & Grading P
 - **Slide-Over Drawer Standard**: All slide-over drawers across all four portals (`index.html` drawers, admin hubs, and grading panels) must strictly use `max-w-4xl 2xl:max-w-6xl` for consistent horizontal reach and readability across desktop displays, with backdrop layer `z-40` and drawer panel `z-50`.
 - **Fullscreen Controller Standard**: All four portals feature a floating bottom-center fullscreen toggle button (`fixed bottom-4 left-1/2 -translate-x-1/2 z-30`), discreet styling, and automatic Escape key listener to exit fullscreen mode cleanly.
 
-### M. Automated Project Backups (`backup1`–`backup3`, `backupt` & `backup all`)
+### M. Automated Project Backups (`backup1`–`backup3`, `backupt`, `backupg`, `backupl`, `backups` & `backup all`)
 - **`backupt` / `backup teachers` Trigger**: Whenever the user sends `backupt` or `backup teachers`, the assistant immediately runs `npm run backupt` (or `node scripts/backup.js teachers`) to bundle a full dated archive into `/Users/philparris/Documents/moodle_backups/GSEA_teachers/` and confirms the file path and archive size.
-- **`backup1`, `backup2`, `backup3` Triggers**: The assistant can trigger backups for any specific semester directly from the Teachers Hub via `npm run backup1`, `npm run backup2`, or `npm run backup3`.
-- **`backup all` Trigger**: Whenever the user sends `backup all` or `Backup 1 2 3 Teachers`, the assistant immediately runs `npm run backup:all` (or `node scripts/backup.js all`) to bundle dated archives across all four projects and confirms their file paths and sizes.
-- **Archive Convention**: Archives are named `GSEA_Teachers_backup_YYYY-MM-DD_HHmm.zip` (and `GSEA_Semester_X_backup_YYYY-MM-DD_HHmm.zip`), containing the full project source and compiled assets while omitting `node_modules` and `.git`.
+- **`backup1`, `backup2`, `backup3` Triggers**: The assistant can trigger backups for any specific semester directly via `npm run backup1`, `npm run backup2`, or `npm run backup3`.
+- **`backupg` / `backup global` Trigger**: Whenever the user sends `backupg` or `backup global`, runs `npm run backupg` (or `node scripts/backup.js global`) into `/Users/philparris/Documents/moodle_backups/GSEA_global/`.
+- **`backupl` / `backup lexis` Trigger**: Whenever the user sends `backupl` or `backup lexis`, runs `npm run backupl` (or `node scripts/backup.js lexis`) into `/Users/philparris/Documents/moodle_backups/GSEA_aero_lexis/`.
+- **`backups` / `backup studio` Trigger**: Whenever the user sends `backups` or `backup studio`, runs `npm run backups` (or `node scripts/backup.js studio`) into `/Users/philparris/Documents/moodle_backups/GSEA_studio/`.
+- **`backup all` Trigger**: Whenever the user sends `backup all`, the assistant immediately runs `npm run backup:all` (or `node scripts/backup.js all`) to bundle dated archives across all seven active hubs (`GSEA_semester_1`, `GSEA_semester_2`, `GSEA_semester_3`, `GSEA_teachers`, `GSEA_Global`, `GSEA_aero_lexis`, and `GSEA_studio`) and confirms their file paths and sizes.
+- **Archive Convention**: Archives are named `GSEA_<Project>_backup_YYYY-MM-DD_HHhMM.zip`, containing the full project source and compiled assets while omitting `node_modules`, `.git`, `dist`, and binary disk images/archives.
 
 ### N. Teacher PIN Authentication & Local Security Invariant
 - **Strict Credential Protection**: Real teacher PINs, passcodes, and master administrator bypass keys must live exclusively in the local file `teachers.private.json`, which is permanently listed in `.gitignore` and must never be committed to Git.

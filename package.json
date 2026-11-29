@@ -27,6 +27,12 @@
     "backup1": "node scripts/backup.js semester1",
     "backup2": "node scripts/backup.js semester2",
     "backup3": "node scripts/backup.js semester3",
+    "backupg": "node scripts/backup.js global",
+    "backup:global": "node scripts/backup.js global",
+    "backupl": "node scripts/backup.js lexis",
+    "backup:lexis": "node scripts/backup.js lexis",
+    "backups": "node scripts/backup.js studio",
+    "backup:studio": "node scripts/backup.js studio",
     "bug:check": "node scripts/validate-syntax.js",
     "strip": "node scripts/strip-icons.js"
   },
