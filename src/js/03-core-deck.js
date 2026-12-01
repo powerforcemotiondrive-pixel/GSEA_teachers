@@ -1,37 +1,47 @@
 function selectSemester(num) {
       activeSemester = num;
-      if (SEMESTERS_DATA[num]?.promotion) {
-        activeAbsPromo = SEMESTERS_DATA[num].promotion;
+      const semData = SEMESTERS_DATA[num] || SEMESTERS_DATA[1];
+      if (semData?.promotion) {
+        activeAbsPromo = semData.promotion;
       }
-      // Header title
+      // Header title & subtitle
       const mainTitle = document.getElementById('header-main-title');
       if (mainTitle) {
         mainTitle.textContent = 'GSEA TEACHERS HUB';
       }
-      // Update footer ENAC eCampus crest link
-      const ecampusLink = document.getElementById('footer-ecampus-link') || document.getElementById('header-ecampus-link');
-      if (ecampusLink && SEMESTERS_DATA[num]) {
-        ecampusLink.href = SEMESTERS_DATA[num].ecampusUrl || 'https://e-campus.enac.fr/moodle/my/';
-        ecampusLink.title = `Open ENAC eCampus Course Space (${SEMESTERS_DATA[num].title}) ↗`;
+      const subEl = document.getElementById('header-subtitle');
+      if (subEl && semData) {
+        subEl.textContent = `${semData.title} • ${semData.tracks || 'ENAC Département LH / LAN'}`;
       }
-      // Update Pills styling
+      const counterBadge = document.getElementById('counter-badge');
+      if (counterBadge) {
+        counterBadge.textContent = `S${num} of 4`;
+      }
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      if (prevBtn) prevBtn.disabled = (num <= 1);
+      if (nextBtn) nextBtn.disabled = (num >= 4);
+      const footerStatus = document.getElementById('footer-status');
+      if (footerStatus && semData) {
+        footerStatus.textContent = `Active: ${semData.title}${semData.promotion ? ' • ' + semData.promotion : ''}`;
+      }
+      // Update center callsign eCampus link
+      const ecampusLink = document.getElementById('footer-ecampus-link') || document.getElementById('header-ecampus-link');
+      if (ecampusLink && semData) {
+        ecampusLink.href = semData.ecampusUrl || 'https://e-campus.enac.fr/moodle/my/';
+        ecampusLink.title = `Open ENAC eCampus Course Space (${semData.title}) ↗`;
+      }
+      // Update Semester Capsule Pills styling
       for (let s = 1; s <= 4; s++) {
         const btn = document.getElementById(`sem-btn-${s}`);
         if (!btn) continue;
-        const dot = btn.querySelector('.rounded-full');
-        const tag = btn.querySelector('.font-mono:not(.sm\\:hidden)');
+        btn.setAttribute('aria-selected', s === num ? 'true' : 'false');
         if (s === num) {
-          btn.className = "sem-btn flex items-center justify-center gap-1.5 px-2 sm:px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer bg-amber-400 text-slate-950 shadow-xs";
-          if (dot) dot.className = "w-1.5 h-1.5 rounded-full bg-slate-950 shrink-0";
-          if (tag) tag.className = "text-[9px] font-mono font-bold bg-slate-950/15 text-slate-950 px-1 py-0.5 rounded hidden md:inline shrink-0";
+          btn.className = "sem-btn flex items-center justify-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-mono font-black tracking-tight transition-all cursor-pointer bg-[#d97706] text-white border border-[#b45309] shadow-xs";
         } else if (btn.hasAttribute('disabled')) {
-          btn.className = "sem-btn flex items-center justify-center gap-1.5 px-2 sm:px-3 py-1 rounded-lg text-xs font-medium transition-all opacity-40 cursor-not-allowed text-slate-400";
-          if (dot) dot.className = "w-1.5 h-1.5 rounded-full bg-slate-600 shrink-0";
-          if (tag) tag.className = "text-[9px] font-mono text-slate-500 bg-white/5 px-1 py-0.5 rounded hidden md:inline shrink-0";
+          btn.className = "sem-btn flex items-center justify-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-mono font-semibold tracking-tight transition-all opacity-40 cursor-not-allowed text-white/30 border border-transparent";
         } else {
-          btn.className = "sem-btn flex items-center justify-center gap-1.5 px-2 sm:px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-300 hover:text-white hover:bg-white/10";
-          if (dot) dot.className = "w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0";
-          if (tag) tag.className = "text-[9px] font-mono text-slate-400 bg-white/5 px-1 py-0.5 rounded hidden md:inline shrink-0";
+          btn.className = "sem-btn flex items-center justify-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-mono font-bold tracking-tight transition-all cursor-pointer text-white/70 hover:text-white hover:bg-white/10 border border-transparent";
         }
       }
       if (SEMESTERS_DATA[num]) {
@@ -45,6 +55,14 @@ function selectSemester(num) {
       }
       renderCurrentView();
     }
+
+    function stepSemester(delta) {
+      const next = activeSemester + delta;
+      if (next >= 1 && next <= 4) {
+        selectSemester(next);
+      }
+    }
+    window.stepSemester = stepSemester;
 
     // Switch Nav Tabs or Open Slide-Over Drawer
     function switchTab(tabKey) {
@@ -103,9 +121,9 @@ function selectSemester(num) {
         const btn = document.getElementById(`tab-btn-${k}`);
         if (!btn) return;
         if (k === tabKey || (k === 'evaluations' && (tabKey === 'grading' || tabKey === 'rubrics'))) {
-          btn.className = "nav-tab-btn whitespace-nowrap shrink-0 flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg font-bold transition-all bg-slate-900 text-white shadow-xs cursor-pointer";
+          btn.className = "nav-tab-btn whitespace-nowrap shrink-0 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-black transition-all bg-[#d97706] text-white border border-[#b45309] shadow-xs cursor-pointer";
         } else {
-          btn.className = "nav-tab-btn whitespace-nowrap shrink-0 flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg font-bold transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer";
+          btn.className = "nav-tab-btn whitespace-nowrap shrink-0 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-all text-white/75 hover:text-white hover:bg-white/10 border border-transparent cursor-pointer";
         }
       });
     }
@@ -116,12 +134,12 @@ function selectSemester(num) {
         const btn = document.getElementById(`drawer-nav-${k}`);
         if (!btn) return;
         if (k === tabKey || (k === 'evaluations' && (tabKey === 'grading' || tabKey === 'rubrics'))) {
-          btn.className = "drawer-nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition-all bg-amber-600 text-white shadow-xs cursor-pointer";
+          btn.className = "drawer-nav-tab flex items-center gap-1 px-3 py-1.5 rounded-lg font-bold transition-all bg-amber-600 text-white whitespace-nowrap shrink-0 shadow-xs cursor-pointer";
           try {
             btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
           } catch (_) {}
         } else {
-          btn.className = "drawer-nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition-all text-slate-200 hover:text-white hover:bg-white/10 cursor-pointer";
+          btn.className = "drawer-nav-tab flex items-center gap-1 px-3 py-1.5 rounded-lg font-bold transition-all text-slate-200 hover:text-white hover:bg-white/10 whitespace-nowrap shrink-0 cursor-pointer";
         }
       });
     }
