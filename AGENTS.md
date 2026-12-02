@@ -203,3 +203,23 @@ This repository houses the official **ENAC GSEA English Teachers Hub & Grading P
 - **Zero Asymmetric Left Borders**: Never use `border-l-4` or heavy vertical left-stripe accents on cards, announcements, quick-jump tiles, or callout containers. This eliminates the "zebra bar" distortion and asymmetric corner taper across grids.
 - **Uniform 1px Chassis**: All cards, announcements, and quick-navigation tiles must share a balanced, uniform 1px slate frame (`border border-slate-200/90 bg-white shadow-2xs`).
 - **Badge-Driven Status**: Status hierarchy, activity states, and track tagging are indicated exclusively by structured micro-badges/pills (`bg-amber-100 text-amber-900 border border-amber-300/60 font-mono` for active items; `bg-slate-100 text-slate-700 border border-slate-200 font-mono` for standard items).
+
+---
+
+### AK. Portfolio Synthesis PDF Report Standard (Quad-Project Permanent Invariant)
+- **Output Location & Naming**: Save every module portfolio report as a PDF inside the corresponding semester directory: `GSEA_semester_<X>/portfolio reports/GSEA_S<X>_M<Y>_Portfolio_Report.pdf`. Keep `portfolio reports/` strictly for final PDFs; store intermediate CSVs, Python analysis scripts, and HTML build files in the session scratch directory.
+- **Data Hygiene & Privacy**:
+  - **100% Anonymization**: Never print any student's 4-digit security code or real name. Attribute verbatims exclusively using anonymous identifiers (`GRPA001`–`GRPB009`).
+  - **Deduplication & Filtering**: Exclude blank or placeholder/test rows, and merge duplicate re-submissions by keeping the **latest valid timestamp** per `(Student, Track, Session)` before computing statistics.
+  - **Programmatic Accuracy**: Compute all counts, averages, Group A vs. B splits, and challenge frequencies via Python before generating HTML. Separate AG TOEIC ratings from `N/A (AT Track)` rows and flag any cross-track misfilings in the Dataset Hygiene note.
+- **4-Section / 6-Page A4 Portrait Architecture**:
+  - **Page 1 — Executive Summary & Cohort Dashboard**: Dark Slate hero banner (`#0f172a`), 4 KPI cards, 2 inline SVG charts (FE/TOEIC readiness progression `S1–S5` + top self-identified challenges), Dataset Hygiene note, and Top 5 Cohort-Wide Findings.
+  - **Pages 2–3 — General English (AG) Deep Dive** (Emerald `#059669` accent): Session-by-session synthesis table, categorized vocabulary/idioms/student-flagged traps matrix, 8 attributed verbatim quote cards (2-column grid), and 2-column Advice & Suggestions (*For Students* and *For Teachers & Course Design*).
+  - **Pages 4–5 — Technical English (AT / AAS) Deep Dive** (Sky/Navy `#0284c7` accent): Same 4 sub-blocks tailored to technical terminology, acronyms, operational distinctions, pronunciation traps, and any holiday/autonomous-study impacts.
+  - **Page 6 — Cross-Track Synthesis & Action Roadmap** (Slate/Amber accent): Side-by-side AG vs. AT comparison table and prioritized `Owner | Action Item | Concrete Implementation` roadmap.
+- **Visual, Typography & Pagination Standards**:
+  - Use system sans-serif fonts, inline SVGs only, zero external CDNs, zero decorative emojis, and never use `"faculty"`.
+  - `@page { size: A4 portrait; margin: 13mm 13mm 15mm 13mm; }` with running bottom-left title and bottom-right `Page X of Y`.
+  - Never use `overflow: hidden; height: 100%` on flowing pages. Use `break-before: page` for Sections 2–4, `break-after: avoid` on `h3` headings, and `break-inside: avoid` on cards, tables, and charts.
+- **Rendering & Verification Gate**: Render via headless Google Chrome (`--headless --disable-gpu --run-all-compositor-stages-before-draw --no-pdf-header-footer --print-to-pdf=...`), confirm exact page count via macOS PDFKit (`osascript -l JavaScript`), and visually inspect every page of the rendered PDF for zero clipping or orphaned headings before reporting completion.
+
